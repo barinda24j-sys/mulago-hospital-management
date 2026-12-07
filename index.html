@@ -6,24 +6,25 @@
   <meta name="theme-color" content="#123b69">
   <title>Mulago Hospital Management System</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#dashboard"><span class="brand-mark">M</span><span><strong>Mulago HMS</strong><small>National Referral Hospital</small></span></a>
     <nav id="navigation" aria-label="Main navigation"></nav>
-    <div class="shift-card"><small>Facility</small><strong>Mulago Specialized Hospital</strong><span>Kampala, Uganda · Demo</span></div>
+    <div class="shift-card"><small>Facility</small><strong>Mulago Specialized Hospital</strong><span>Kampala, Uganda · Development</span></div>
   </aside>
   <main>
     <header class="topbar">
       <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
       <div class="search-box"><span>⌕</span><input id="globalSearch" aria-label="Search patients" placeholder="Find patient by name, MRN or phone"></div>
-      <div class="profile"><span>MO</span><div><strong>Facility operator</strong><small>Demo workspace</small></div></div>
+      <div class="profile"><span>MO</span><div><strong>Facility operator</strong><small>Secure workspace</small></div></div>
     </header>
-    <div class="notice"><strong>Prototype mode</strong><span>Use fictional data only. Records are saved in this browser, not a protected clinical system.</span></div>
+    <div class="notice"><strong>Development environment</strong><span>Sign in to access the application. Use fictional records only.</span></div>
     <section id="app" aria-live="polite"></section>
   </main>
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><form class="modal" id="modalForm"><div class="modal-heading"><h2 id="modalTitle">Record</h2><button type="button" class="close-button" id="closeModal" aria-label="Close">×</button></div><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" class="primary">Save record</button></div></form></div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="/auth.js"></script>
 </body>
 </html>

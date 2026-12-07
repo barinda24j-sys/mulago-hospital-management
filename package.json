@@ -1,0 +1,18 @@
+{
+  "name": "mulago-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mulago hospital management platform prototype with authenticated API and persistent SQLite storage",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "user:create": "node scripts/create-user.js",
+    "check": "node --check server.js && node --check db.js && node --check auth.js && node --check app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0"
+  }
+}
