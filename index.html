@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b69">
+  <title>Mulago Hospital Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">MNRH</div><div><strong>Mulago</strong><small>Hospital Management</small></div></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-view="patients"><span>♙</span> Patients</button>
+      <button class="nav-item" data-view="wards"><span>▦</span> Wards & Beds</button>
+      <button class="nav-item" data-view="appointments"><span>▣</span> Appointments</button>
+      <button class="nav-item" data-view="staff"><span>♟</span> Staff</button>
+    </nav>
+    <div class="shift-card"><small>Current shift</small><strong>Morning Duty</strong><span>07:00–15:00</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <div class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search patients, MRN or phone"></div>
+      <div class="top-actions"><button class="icon-button" title="Notifications">♢<b>3</b></button><div class="profile"><span>DR</span><div><strong>Dr. Rita</strong><small>Administrator</small></div></div></div>
+    </header>
+
+    <section id="dashboard" class="view active-view">
+      <div class="page-heading"><div><p class="eyebrow">Monday, 7 December 2026</p><h1>Hospital overview</h1></div><button class="primary" id="newAdmission">＋ New admission</button></div>
+      <div class="metrics">
+        <article><div class="metric-icon blue">♙</div><div><small>Inpatients</small><strong id="metricInpatients">248</strong><span class="up">↑ 8 today</span></div></article>
+        <article><div class="metric-icon green">▦</div><div><small>Bed occupancy</small><strong id="metricOccupancy">82%</strong><span>Of 320 beds</span></div></article>
+        <article><div class="metric-icon orange">▣</div><div><small>Appointments</small><strong id="metricAppointments">47</strong><span>12 remaining</span></div></article>
+        <article><div class="metric-icon red">△</div><div><small>Critical cases</small><strong id="metricCritical">9</strong><span class="down">Requires attention</span></div></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-heading"><div><h2>Ward capacity</h2><p>Live bed status</p></div><button class="text-button" data-view-link="wards">View all →</button></div><div id="wardSummary" class="ward-summary"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Recent admissions</h2><p>Latest patient movements</p></div><button class="text-button" data-view-link="patients">View all →</button></div><div id="recentAdmissions" class="table compact"></div></article>
+      </div>
+    </section>
+
+    <section id="patients" class="view"><div class="page-heading"><div><p class="eyebrow">Patient records</p><h1>Patient registry</h1></div><button class="primary" id="addPatient">＋ Register patient</button></div><div class="panel"><div class="toolbar"><input id="patientSearch" placeholder="Search name or MRN"><select id="statusFilter"><option value="all">All status</option><option>Admitted</option><option>Discharged</option><option>Outpatient</option></select></div><div id="patientTable" class="table"></div></div></section>
+    <section id="wards" class="view"><div class="page-heading"><div><p class="eyebrow">Facilities</p><h1>Wards & bed management</h1></div><button class="primary" id="addWard">＋ Add ward</button></div><div id="wardsGrid" class="wards-grid"></div></section>
+    <section id="appointments" class="view"><div class="page-heading"><div><p class="eyebrow">Outpatient department</p><h1>Appointments</h1></div><button class="primary" id="addAppointment">＋ Schedule appointment</button></div><div class="panel"><div id="appointmentTable" class="table"></div></div></section>
+    <section id="staff" class="view"><div class="page-heading"><div><p class="eyebrow">Human resources</p><h1>Medical staff</h1></div><button class="primary" id="addStaff">＋ Add staff</button></div><div id="staffGrid" class="staff-grid"></div></section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop"><form class="modal" id="modalForm"><div class="modal-heading"><h2 id="modalTitle">Record</h2><button type="button" id="closeModal">×</button></div><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" class="primary">Save record</button></div></form></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
